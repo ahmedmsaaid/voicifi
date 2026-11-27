@@ -1,16 +1,35 @@
-# voicify
+# Voicify
 
-A new Flutter project.
+A Flutter app that turns speech into text. Record live or upload an audio file, get a transcript, then save, export or share it.
 
-## Getting Started
+*Built in 2024.*
 
-This project is a starting point for a Flutter application.
+## Features
 
-A few resources to get you started if this is your first Flutter project:
+- **Live transcription** from the microphone, with language selection
+- **Audio file upload** transcribed through the AssemblyAI API
+- **Library** of saved transcripts
+- Export a transcript to **PDF**, download it, or share it
+- Sign in with email, Google or Facebook; password reset
+- Arabic / English interface
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Stack
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+| Area | Choice |
+|---|---|
+| State | Bloc / Cubit |
+| Speech | `speech_to_text` on device, AssemblyAI for uploaded files |
+| Networking | Dio with an `ApiConsumer` abstraction and interceptors |
+| Auth and data | Firebase Auth, Cloud Firestore |
+| Audio | FFmpeg Kit for conversion |
+| Output | `pdf`, `share_plus` |
+| Localization | `easy_localization` |
+
+## Running it
+
+```bash
+flutter pub get
+flutter run
+```
+
+You need your own Firebase project (`flutterfire configure`) and an AssemblyAI API key.
